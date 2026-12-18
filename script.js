@@ -5,28 +5,52 @@ const PRODUCTS = [
   { id: "moong-dal", name: "Yellow Moong Dal", weight: "1 kg", category: "staples", price: 132, mrp: 150, emoji: "🥣" },
   { id: "tata-salt", name: "Tata Salt Iodised", weight: "1 kg", category: "staples", price: 26, mrp: 28, emoji: "🧂" },
   { id: "sugar-1kg", name: "Sulphur-Free White Sugar", weight: "1 kg", category: "staples", price: 48, mrp: 54, emoji: "🍬" },
+  { id: "chana-dal", name: "Unpolished Chana Dal", weight: "1 kg", category: "staples", price: 94, mrp: 110, emoji: "🫘" },
+  { id: "masoor-dal", name: "Red Masoor Dal", weight: "1 kg", category: "staples", price: 112, mrp: 130, emoji: "🥣" },
+  { id: "rajma-chitra", name: "Kashmiri Rajma Chitra", weight: "500 g", category: "staples", price: 88, mrp: 105, emoji: "🫘" },
+  { id: "kabuli-chana", name: "Kabuli Chana (Chickpeas)", weight: "500 g", category: "staples", price: 86, mrp: 100, emoji: "🌾" },
+  { id: "besan-1kg", name: "Fortune Chakki Fresh Besan", weight: "1 kg", category: "staples", price: 118, mrp: 135, emoji: "🟡" },
+  { id: "suji-500g", name: "Fine Suji / Rava", weight: "500 g", category: "staples", price: 36, mrp: 42, emoji: "🥣" },
+  { id: "jaggery-500g", name: "Kolhapuri Organic Gud (Jaggery)", weight: "500 g", category: "staples", price: 52, mrp: 62, emoji: "🍯" },
 
   { id: "garam-masala", name: "Everest Garam Masala", weight: "100 g", category: "spices", price: 82, mrp: 95, emoji: "🌶️" },
   { id: "haldi-200g", name: "MDH Haldi (Turmeric) Powder", weight: "200 g", category: "spices", price: 62, mrp: 72, emoji: "🟡" },
   { id: "jeera-200g", name: "Whole Cumin (Jeera)", weight: "200 g", category: "spices", price: 118, mrp: 140, emoji: "🌿" },
+  { id: "lal-mirch", name: "MDH Deggi Mirch Powder", weight: "100 g", category: "spices", price: 88, mrp: 98, emoji: "🌶️" },
+  { id: "dhaniya-200g", name: "Everest Dhaniya (Coriander) Powder", weight: "200 g", category: "spices", price: 66, mrp: 76, emoji: "🌿" },
+  { id: "rai-200g", name: "Black Mustard Seeds (Rai)", weight: "200 g", category: "spices", price: 42, mrp: 50, emoji: "⚫" },
+  { id: "elaichi-50g", name: "Green Cardamom (Chhoti Elaichi)", weight: "50 g", category: "spices", price: 145, mrp: 175, emoji: "🫛" },
+  { id: "hing-50g", name: "Everest Compounded Hing", weight: "50 g", category: "spices", price: 92, mrp: 105, emoji: "🧄" },
 
   { id: "sunflower-oil", name: "Fortune Sunlite Sunflower Oil", weight: "1 L", category: "oils", price: 138, mrp: 160, emoji: "🌻" },
   { id: "mustard-oil", name: "Dhara Kachi Ghani Mustard Oil", weight: "1 L", category: "oils", price: 165, mrp: 190, emoji: "🫒" },
   { id: "amul-ghee", name: "Amul Pure Cow Ghee", weight: "500 ml", category: "oils", price: 315, mrp: 345, emoji: "🧈" },
+  { id: "groundnut-oil", name: "Fortune Filtered Groundnut Oil", weight: "1 L", category: "oils", price: 188, mrp: 215, emoji: "🥜" },
+  { id: "soya-oil", name: "Saffola Active Blended Oil", weight: "1 L", category: "oils", price: 152, mrp: 178, emoji: "🫗" },
 
   { id: "amul-milk", name: "Amul Taaza Toned Milk", weight: "1 L", category: "dairy", price: 54, mrp: 56, emoji: "🥛" },
   { id: "amul-butter", name: "Amul Pasteurised Butter", weight: "100 g", category: "dairy", price: 56, mrp: 58, emoji: "🧈" },
   { id: "poha-500g", name: "Thick Indori Poha", weight: "500 g", category: "dairy", price: 38, mrp: 45, emoji: "🥣" },
   { id: "dabur-honey", name: "Dabur Pure Honey", weight: "500 g", category: "dairy", price: 195, mrp: 235, emoji: "🍯" },
+  { id: "amul-paneer", name: "Amul Fresh Malai Paneer", weight: "200 g", category: "dairy", price: 88, mrp: 95, emoji: "🧀" },
+  { id: "curd-400g", name: "Mother Dairy Classic Dahi", weight: "400 g", category: "dairy", price: 35, mrp: 38, emoji: "🥛" },
+  { id: "quaker-oats", name: "Quaker Rolled Oats", weight: "1 kg", category: "dairy", price: 185, mrp: 215, emoji: "🥣" },
+  { id: "kissan-jam", name: "Kissan Mixed Fruit Jam", weight: "500 g", category: "dairy", price: 155, mrp: 180, emoji: "🍓" },
 
   { id: "tata-tea", name: "Tata Tea Gold", weight: "500 g", category: "snacks", price: 248, mrp: 285, emoji: "🍵" },
   { id: "parle-g", name: "Parle-G Original Biscuits", weight: "800 g", category: "snacks", price: 80, mrp: 90, emoji: "🍪" },
   { id: "maggi-pack", name: "Maggi 2-Minute Noodles (Pack of 4)", weight: "280 g", category: "snacks", price: 56, mrp: 60, emoji: "🍜" },
   { id: "aloo-bhujia", name: "Haldiram's Aloo Bhujia", weight: "400 g", category: "snacks", price: 88, mrp: 100, emoji: "🥨" },
+  { id: "nescafe-100g", name: "Nescafé Classic Instant Coffee", weight: "100 g", category: "snacks", price: 310, mrp: 350, emoji: "☕" },
+  { id: "britannia-rusk", name: "Britannia Toastea Premium Rusk", weight: "400 g", category: "snacks", price: 62, mrp: 70, emoji: "🍞" },
+  { id: "bournvita-500g", name: "Cadbury Bournvita", weight: "500 g", category: "snacks", price: 235, mrp: 265, emoji: "🥤" },
 
   { id: "surf-excel", name: "Surf Excel Easy Wash Detergent", weight: "1 kg", category: "household", price: 132, mrp: 155, emoji: "🫧" },
   { id: "vim-gel", name: "Vim Lemon Dishwash Gel", weight: "750 ml", category: "household", price: 145, mrp: 175, emoji: "🍋" },
-  { id: "colgate-300g", name: "Colgate MaxFresh Toothpaste", weight: "300 g", category: "household", price: 168, mrp: 198, emoji: "🪥" }
+  { id: "colgate-300g", name: "Colgate MaxFresh Toothpaste", weight: "300 g", category: "household", price: 168, mrp: 198, emoji: "🪥" },
+  { id: "harpic-500ml", name: "Harpic Power Plus Toilet Cleaner", weight: "500 ml", category: "household", price: 98, mrp: 112, emoji: "🧴" },
+  { id: "dettol-250ml", name: "Dettol Antiseptic Liquid", weight: "250 ml", category: "household", price: 138, mrp: 155, emoji: "🩹" },
+  { id: "lifebuoy-pack", name: "Lifebuoy Total Soap (Pack of 4)", weight: "500 g", category: "household", price: 128, mrp: 148, emoji: "🧼" }
 ];
 
 const FREE_DELIVERY_THRESHOLD = 499;
