@@ -1,0 +1,11 @@
+{
+  "auto-git-push": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "powershell -NoProfile -Command \"if (git status --porcelain) { git add -A; git commit -m 'Auto-commit agent changes'; git push }\"",
+        "timeout": 30
+      }
+    ]
+  }
+}

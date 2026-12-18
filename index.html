@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apna Kirana — Fresh Groceries & Daily Essentials</title>
+  <meta name="description" content="Your trusted neighborhood Kirana store. Order fresh atta, rice, dal, spices, dairy, and daily household essentials with 30-minute home delivery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <span>Free home delivery on orders above ₹499</span>
+      <span class="dot-sep">•</span>
+      <span>Open Daily: 7:00 AM – 10:00 PM</span>
+      <span class="dot-sep">•</span>
+      <span>UPI &amp; Cash on Delivery Available</span>
+    </div>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="Apna Kirana Home">
+        <span class="brand-mark" aria-hidden="true">🛒</span>
+        <span class="brand-text">
+          <strong>Apna Kirana</strong>
+          <small>General &amp; Provision Store</small>
+        </span>
+      </a>
+
+      <div class="search-wrap">
+        <label for="searchInput" class="sr-only">Search groceries</label>
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search atta, dal, milk, spices, snacks..."
+          autocomplete="off"
+        />
+        <button type="button" id="clearSearchBtn" class="clear-search" aria-label="Clear search" hidden>&times;</button>
+      </div>
+
+      <nav class="header-actions" aria-label="Primary actions">
+        <a href="#monthly-list" class="nav-link">Monthly List</a>
+        <a href="#contact" class="nav-link">Store Info</a>
+        <button type="button" id="openCartBtn" class="cart-btn" aria-label="Open shopping cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+            <path d="M3 6h18"></path>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span>Cart</span>
+          <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-pill">Serving the neighborhood since 1998</span>
+          <h1>Fresh groceries &amp; daily essentials, delivered in 30 mins.</h1>
+          <p class="hero-sub">
+            From farm-fresh staples and aromatic spices to dairy, snacks, and household supplies—get genuine products at fair neighborhood prices.
+          </p>
+          <div class="hero-cta">
+            <a href="#catalog" class="btn btn-primary">Shop Essentials</a>
+            <a href="#monthly-list" class="btn btn-outline">Send Monthly Ration List</a>
+          </div>
+          <div class="trust-row">
+            <div class="trust-item">
+              <strong>100% Genuine</strong>
+              <span>Sealed branded packs</span>
+            </div>
+            <div class="trust-item">
+              <strong>30-Min Delivery</strong>
+              <span>Within 3 km radius</span>
+            </div>
+            <div class="trust-item">
+              <strong>Easy Pay</strong>
+              <span>UPI, Card or Cash</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Today's specials">
+          <div class="hero-card-header">
+            <span class="offer-tag">Today's Combo Deal</span>
+            <h3>Monthly Staples Saver Pack</h3>
+          </div>
+          <ul class="combo-list">
+            <li><span>Aashirvaad Shudh Chakki Atta</span><span>5 kg</span></li>
+            <li><span>India Gate Basmati Rice</span><span>1 kg</span></li>
+            <li><span>Unpolished Toor Dal</span><span>1 kg</span></li>
+            <li><span>Fortune Sunflower Oil</span><span>1 L</span></li>
+            <li><span>Tata Salt</span><span>1 kg</span></li>
+          </ul>
+          <div class="combo-footer">
+            <div>
+              <span class="combo-mrp">MRP ₹845</span>
+              <strong class="combo-price">₹749</strong>
+            </div>
+            <button type="button" class="btn btn-accent" id="addComboBtn">Add Combo</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Category Bar & Product Catalog -->
+    <section id="catalog" class="catalog-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Shop by Category</h2>
+            <p class="section-sub">Pick items to add to your basket—no minimum order required.</p>
+          </div>
+          <div class="sort-wrap">
+            <label for="sortSelect">Sort:</label>
+            <select id="sortSelect">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="discount">Best Savings</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="category-pills" id="categoryPills" role="tablist" aria-label="Product categories">
+          <button type="button" class="pill active" data-category="all" role="tab" aria-selected="true">All Items</button>
+          <button type="button" class="pill" data-category="staples" role="tab" aria-selected="false">Atta, Rice &amp; Dal</button>
+          <button type="button" class="pill" data-category="spices" role="tab" aria-selected="false">Spices &amp; Masala</button>
+          <button type="button" class="pill" data-category="oils" role="tab" aria-selected="false">Oil &amp; Ghee</button>
+          <button type="button" class="pill" data-category="dairy" role="tab" aria-selected="false">Dairy &amp; Breakfast</button>
+          <button type="button" class="pill" data-category="snacks" role="tab" aria-selected="false">Snacks &amp; Tea</button>
+          <button type="button" class="pill" data-category="household" role="tab" aria-selected="false">Household Care</button>
+        </div>
+
+        <div id="catalogStatus" class="catalog-status" aria-live="polite"></div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- Products rendered dynamically by script.js -->
+        </div>
+
+        <div id="emptyState" class="empty-state" hidden>
+          <p>No items matched your search. Try searching for "atta", "dal", "milk", or "tea".</p>
+          <button type="button" id="resetFiltersBtn" class="btn btn-outline">Show All Products</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Monthly Ration List Section -->
+    <section id="monthly-list" class="ration-section">
+      <div class="container ration-grid">
+        <div class="ration-info">
+          <span class="hero-pill">Quick Parchi Order</span>
+          <h2>Have a handwritten or custom grocery list?</h2>
+          <p>
+            Don't want to search item by item? Type your monthly ration list below—just like your neighborhood parchi—and we will pack it fresh and confirm the bill on WhatsApp or call.
+          </p>
+          <ul class="ration-perks">
+            <li>Loose grains &amp; custom weights (250g, 500g, 2kg) supported</li>
+            <li>Monthly Khata (credit account) available for regular families</li>
+            <li>Same-day delivery slot of your choice</li>
+          </ul>
+        </div>
+
+        <form id="rationForm" class="ration-form">
+          <h3>Send Your Kirana List</h3>
+          <div class="form-group">
+            <label for="rationName">Your Name</label>
+            <input type="text" id="rationName" required placeholder="e.g. Priya Sharma" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="rationPhone">Phone / WhatsApp</label>
+              <input type="tel" id="rationPhone" required placeholder="10-digit mobile number" pattern="[0-9]{10}" />
+            </div>
+            <div class="form-group">
+              <label for="rationSlot">Delivery Slot</label>
+              <select id="rationSlot">
+                <option value="Express (30 mins)">Express (30 mins)</option>
+                <option value="Morning (8 AM - 11 AM)">Morning (8 AM - 11 AM)</option>
+                <option value="Evening (5 PM - 8 PM)">Evening (5 PM - 8 PM)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="rationItems">Grocery List</label>
+            <textarea id="rationItems" rows="4" required placeholder="e.g.&#10;• 2 kg Sugar&#10;• 1 L Mustard Oil&#10;• 500 g Poha&#10;• 1 packet Green Elaichi (50g)"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Submit Kirana List</button>
+          <p id="rationFeedback" class="form-feedback" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Store Highlights -->
+    <section class="features-section">
+      <div class="container">
+        <div class="features-grid">
+          <div class="feature-box">
+            <span class="feature-icon" aria-hidden="true">🌾</span>
+            <h3>Freshly Cleaned Staples</h3>
+            <p>Our dals, rice, and whole spices are sourced directly from trusted mandis and stored hygienically.</p>
+          </div>
+          <div class="feature-box">
+            <span class="feature-icon" aria-hidden="true">⚡</span>
+            <h3>30-Minute Doorstep Delivery</h3>
+            <p>Local delivery riders ensure your milk, bread, and urgent kitchen needs reach you before the chai boils.</p>
+          </div>
+          <div class="feature-box">
+            <span class="feature-icon" aria-hidden="true">🤝</span>
+            <h3>Fair Prices &amp; No Hidden Fees</h3>
+            <p>Transparent billing below MRP on daily essentials with zero packaging surcharges.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer & Store Info -->
+  <footer id="contact" class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand footer-brand">
+          <span class="brand-mark" aria-hidden="true">🛒</span>
+          <span class="brand-text">
+            <strong>Apna Kirana</strong>
+            <small>General &amp; Provision Store</small>
+          </span>
+        </div>
+        <p class="footer-desc">
+          Your friendly neighborhood grocery store for fresh staples, dairy, snacks, and everyday household needs.
+        </p>
+      </div>
+
+      <div>
+        <h4>Store Address</h4>
+        <p>Shop No. 14, Main Market Road,<br />Near Hanuman Mandir, Sector 12</p>
+        <p class="footer-meta">Open Daily: 7:00 AM – 10:00 PM</p>
+      </div>
+
+      <div>
+        <h4>Quick Contact</h4>
+        <p>Phone: <a href="tel:+919876543210">+91 98765 43210</a></p>
+        <p>Email: <a href="mailto:orders@apnakirana.example">orders@apnakirana.example</a></p>
+        <p class="footer-meta">Free delivery above ₹499</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; <span id="yearSpan"></span> Apna Kirana Store. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div id="cartBackdrop" class="drawer-backdrop" hidden></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-label="Shopping Cart" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>Your Basket</h2>
+      <button type="button" id="closeCartBtn" class="icon-btn" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="delivery-progress" id="deliveryProgress">
+      <p id="deliveryProgressText">Add items worth ₹499 for free delivery</p>
+      <div class="progress-track">
+        <div class="progress-fill" id="deliveryProgressFill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer">
+      <!-- Cart items rendered dynamically -->
+    </div>
+
+    <div class="drawer-footer" id="cartFooter" hidden>
+      <div class="bill-summary">
+        <div class="bill-row"><span>Item Total</span><span id="billSubtotal">₹0</span></div>
+        <div class="bill-row"><span>Delivery Fee</span><span id="billDelivery">₹25</span></div>
+        <div class="bill-row savings-row"><span>Total Savings</span><span id="billSavings">-₹0</span></div>
+        <div class="bill-row total-row"><strong>To Pay</strong><strong id="billTotal">₹0</strong></div>
+      </div>
+
+      <form id="checkoutForm" class="checkout-form">
+        <input type="text" id="custName" required placeholder="Full Name" aria-label="Full Name" />
+        <input type="tel" id="custPhone" required placeholder="10-digit Mobile Number" pattern="[0-9]{10}" aria-label="Mobile Number" />
+        <input type="text" id="custAddress" required placeholder="House No., Street, Landmark" aria-label="Delivery Address" />
+        <select id="custPayment" aria-label="Payment Method">
+          <option value="UPI on Delivery">Pay via UPI on Delivery</option>
+          <option value="Cash on Delivery">Cash on Delivery</option>
+          <option value="Monthly Khata">Add to Monthly Khata</option>
+        </select>
+        <div class="checkout-actions">
+          <button type="submit" class="btn btn-primary btn-full">Place Order</button>
+          <button type="button" id="whatsappOrderBtn" class="btn btn-whatsapp btn-full">Order via WhatsApp</button>
+        </div>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Order Confirmation Modal -->
+  <div id="orderModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="modal-card">
+      <div class="modal-check" aria-hidden="true">✓</div>
+      <h2 id="orderModalTitle">Order Confirmed!</h2>
+      <p id="orderModalDesc"></p>
+      <button type="button" id="closeModalBtn" class="btn btn-primary">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
